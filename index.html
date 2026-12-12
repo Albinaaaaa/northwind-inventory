@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory Monitor · Northwind</title>
+  <link rel="stylesheet" href="styles/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="brand"><div class="wrap"><span class="brand-mark" aria-hidden="true">N</span> Northwind</div></header>
+  <main class="wrap">
+    <h1>Inventory Monitor</h1>
+    <p id="notice" role="status">Loading catalog…</p>
+    <button id="retry" type="button" hidden>Try again</button>
+
+    <div id="catalog" hidden>
+      <dl class="summary" aria-label="Summary for visible products">
+        <div><dt>Visible products</dt><dd id="count">0</dd></div>
+        <div class="attention"><dt>Products to reorder</dt><dd id="reorders">0</dd></div>
+        <div><dt>Total stock value</dt><dd id="value">0.00</dd></div>
+      </dl>
+
+      <section class="panel" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Product catalog</h2>
+        <div class="filters">
+          <label>Search by name
+            <input id="search" type="search" placeholder="e.g. Chai">
+          </label>
+          <label>Category
+            <select id="category"><option value="">All categories</option></select>
+          </label>
+          <label>Sort by
+            <select id="sort">
+              <option value="name">Name (A–Z)</option>
+              <option value="priceAsc">Price (low to high)</option>
+              <option value="priceDesc">Price (high to low)</option>
+              <option value="stockAsc">Units in stock (low to high)</option>
+              <option value="stockDesc">Units in stock (high to low)</option>
+            </select>
+          </label>
+        </div>
+        <table aria-labelledby="catalog-title">
+          <thead><tr>
+            <th scope="col">Product name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Supplier</th>
+            <th scope="col" class="number">Unit price</th>
+            <th scope="col" class="number">Units in stock</th>
+            <th scope="col">Status</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" hidden>No products found. Try a different name or category.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
